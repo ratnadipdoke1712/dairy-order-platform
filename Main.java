@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Scanner;
 
 public class Main {
@@ -24,6 +25,13 @@ public class Main {
         ArrayList<OrderItem> order = new ArrayList<>();
         Scanner sc = new Scanner(System.in);
 
+        HashMap<String, Double> stock = new HashMap<>();
+        stock.put("Milk", 20.0);
+        stock.put("Paneer", 5.0);
+        stock.put("Kaju", 2.0);
+        stock.put("Shrikhand", 10.0);
+        stock.put("Ice Cream", 8.0);
+
         while (true) {
             System.out.println("\n--- Menu ---");
             for (int i = 0; i < products.size(); i++) {
@@ -42,13 +50,22 @@ public class Main {
                 continue;
             }
 
+            Product selected = products.get((int) choice - 1);
+            double available = stock.get(selected.name);
+            System.out.println("Stock: " + available + " " + selected.unit);
+
             double quantity = readNumber(sc, "Quantity: ");
             if (!(quantity > 0)) {
                 System.out.println("Quantity 0 peksha jast pahije");
                 continue;
             }
+            if (quantity > available) {
+                System.out.println("Evdha stock nahi");
+                continue;
+            }
 
-            order.add(new OrderItem(products.get((int) choice - 1), quantity));
+            order.add(new OrderItem(selected, quantity));
+            stock.put(selected.name, available - quantity);
         }
 
         double grandTotal = 0;
