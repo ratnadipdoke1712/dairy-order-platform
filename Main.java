@@ -1,25 +1,33 @@
+import java.util.ArrayList;
+
 public class Main {
     public static void main(String[] args) {
-        Product milk = new Product("Milk", 64, "litre");
-        Product paneer = new Product("Paneer", 400, "kg");
-        Product kaju = new Product("Kaju", 1000, "kg");
+        ArrayList<OrderItem> order = new ArrayList<>();
 
-        milk.display();
-        paneer.display();
-        kaju.display();
+        order.add(new OrderItem(new Product("Milk", 64, "litre"), 2));
+        order.add(new OrderItem(new Product("Paneer", 400, "kg"), 0.5));
+        order.add(new OrderItem(new Product("Kaju", 1000, "kg"), 0.25));
+        order.add(new OrderItem(new Product("Shrikhand", 400, "kg"), 0.25));
+        order.add(new OrderItem(new Product("Ice Cream", 1000, "kg"), 0.25));
 
-        double milkQty = 2;
-        double paneerQty = 0.5;
-        double kajuQty = 0.25;
+        double grandTotal = 0;
 
-        double milkTotal = milk.price * milkQty;
-        double paneerTotal = paneer.price * paneerQty;
-        double kajuTotal = kaju.price * kajuQty;
-        double grandTotal = milkTotal + paneerTotal + kajuTotal;
+        for (OrderItem item : order) {
+            System.out.println(item.product.name + " x " + item.quantity + " = Rs " + item.getTotal());
+            grandTotal += item.getTotal();
+        }
 
-        System.out.println("Milk Total: Rs " + milkTotal);
-        System.out.println("Paneer Total: Rs " + paneerTotal);
-        System.out.println("Kaju Total: Rs " + kajuTotal);
         System.out.println("Grand Total: Rs " + grandTotal);
+
+        double discount = 0;
+
+        if (grandTotal > 1000) {
+            discount = grandTotal * 0.05;
+        }
+
+        double finalAmount = grandTotal - discount;
+
+        System.out.printf("Discount: Rs %.2f%n", discount);
+        System.out.printf("Final Amount: Rs %.2f%n", finalAmount);
     }
 }
